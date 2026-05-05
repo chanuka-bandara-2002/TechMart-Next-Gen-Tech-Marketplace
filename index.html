@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — Next-Gen Tech Marketplace</title>
+  <meta name="description" content="Shop the latest smartphones, laptops, and accessories at TechMart. Premium tech at the best prices.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Roboto','Inter','sans-serif'] } } }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--md-background)">
+
+<!-- Top App Bar -->
+<header id="main-header" class="sticky top-0 z-50 top-app-bar" style="background:var(--md-surface)">
+  <div id="navbar"></div>
+</header>
+
+<main class="page-content">
+
+  <!-- ══════════════════════════════════
+       HERO — Material elevated hero
+  ══════════════════════════════════ -->
+  <section class="hero-gradient text-white relative">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left copy -->
+        <div>
+          <!-- Label chip -->
+          <div class="inline-flex items-center gap-2 mb-6 animate-fade-up"
+               style="background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-full);padding:6px 16px;font-size:13px;font-weight:600">
+            <span class="w-2 h-2 rounded-full bg-green-400" style="animation:pulseScale 1.5s ease-in-out infinite"></span>
+            New Arrivals 2025 — In Stock Now
+          </div>
+          <h1 class="md-display-sm lg:md-display-md font-black leading-tight mb-5 animate-fade-up delay-1" style="font-weight:900">
+            Next-Gen Tech<br>
+            <span style="background:linear-gradient(90deg,#FDD835,#FFB300);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">At Your Fingertips</span>
+          </h1>
+          <p class="mb-8 animate-fade-up delay-2" style="font-size:17px;line-height:1.6;color:rgba(255,255,255,0.8);max-width:480px">
+            Explore the latest smartphones, laptops, and accessories from top brands. Premium quality, unbeatable prices, fast delivery.
+          </p>
+          <div class="flex flex-wrap gap-3 animate-fade-up delay-3">
+            <a href="product.html" class="btn-accent" style="height:48px;font-size:15px;padding:0 28px;font-weight:700">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-4H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              Shop Now
+            </a>
+            <a href="product.html?flashSale=true" class="btn-outlined md-ripple"
+               style="height:48px;font-size:15px;padding:0 28px;font-weight:700;border-color:rgba(255,255,255,0.4);color:white;background:rgba(255,255,255,0.1)">
+              ⚡ Flash Deals
+            </a>
+          </div>
+          <!-- Stats row -->
+          <div class="flex items-center gap-8 mt-10 animate-fade-up delay-4">
+            <div>
+              <p style="font-size:26px;font-weight:900;line-height:1">20K+</p>
+              <p style="font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px">Products</p>
+            </div>
+            <div style="width:1px;height:36px;background:rgba(255,255,255,0.2)"></div>
+            <div>
+              <p style="font-size:26px;font-weight:900;line-height:1">150K+</p>
+              <p style="font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px">Happy Customers</p>
+            </div>
+            <div style="width:1px;height:36px;background:rgba(255,255,255,0.2)"></div>
+            <div>
+              <p style="font-size:26px;font-weight:900;line-height:1">4.8★</p>
+              <p style="font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px">Avg. Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right product cards -->
+        <div class="hidden lg:grid grid-cols-2 gap-4 animate-float">
+          <div class="space-y-4">
+            <div class="md-card md-ripple cursor-pointer p-4" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius-lg);box-shadow:none"
+                 onclick="location.href='product.html?category=phones'">
+              <div class="rounded-xl overflow-hidden mb-3 aspect-square">
+                <img src="https://picsum.photos/seed/hero-p1/240/240" class="w-full h-full object-cover" alt="iPhone 15 Pro">
+              </div>
+              <p style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px">Apple</p>
+              <p style="font-size:14px;font-weight:700;color:white;margin-top:2px">iPhone 15 Pro</p>
+              <p style="font-size:17px;font-weight:900;color:#FFD54F;margin-top:4px">$1,199</p>
+            </div>
+            <div class="md-card md-ripple cursor-pointer p-4" style="background:rgba(255,255,255,0.10);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);box-shadow:none"
+                 onclick="location.href='product.html?category=accessories'">
+              <div class="rounded-xl overflow-hidden mb-3 aspect-square">
+                <img src="https://picsum.photos/seed/hero-p2/240/240" class="w-full h-full object-cover" alt="Sony Headphones">
+              </div>
+              <p style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px">Sony</p>
+              <p style="font-size:14px;font-weight:700;color:white;margin-top:2px">WH-1000XM5</p>
+              <p style="font-size:17px;font-weight:900;color:#FFD54F;margin-top:4px">$349</p>
+            </div>
+          </div>
+          <div class="space-y-4 mt-8">
+            <div class="md-card md-ripple cursor-pointer p-4" style="background:rgba(255,255,255,0.10);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);box-shadow:none"
+                 onclick="location.href='product.html?category=laptops'">
+              <div class="rounded-xl overflow-hidden mb-3 aspect-square">
+                <img src="https://picsum.photos/seed/hero-p3/240/240" class="w-full h-full object-cover" alt="MacBook Pro">
+              </div>
+              <p style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px">Apple</p>
+              <p style="font-size:14px;font-weight:700;color:white;margin-top:2px">MacBook Pro 16" M3</p>
+              <p style="font-size:17px;font-weight:900;color:#FFD54F;margin-top:4px">$2,499</p>
+            </div>
+            <div class="cursor-pointer p-5 flash-gradient rounded-2xl md-ripple" onclick="location.href='product.html?flashSale=true'"
+                 style="border-radius:var(--radius-lg)">
+              <p style="font-size:18px;font-weight:900;color:white;margin:0 0 4px">⚡ Flash Sale</p>
+              <p style="font-size:13px;color:rgba(255,255,255,0.85);margin:0 0 10px">Up to 30% off — today only!</p>
+              <span style="font-size:12px;font-weight:700;color:white;background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:20px">Shop Deals →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FEATURE STRIP
+  ══════════════════════════════════ -->
+  <section style="background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#1565C01A">
+            <svg class="w-5 h-5" style="color:#1565C0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--md-on-surface)">Free Shipping</p>
+            <p style="font-size:11px;color:var(--md-on-surface-low)">Orders over $50</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#2E7D321A">
+            <svg class="w-5 h-5" style="color:#2E7D32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--md-on-surface)">Secure Payments</p>
+            <p style="font-size:11px;color:var(--md-on-surface-low)">256-bit encrypted</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#E651001A">
+            <svg class="w-5 h-5" style="color:#E65100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--md-on-surface)">Easy Returns</p>
+            <p style="font-size:11px;color:var(--md-on-surface-low)">7-day hassle-free</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#6A1B9A1A">
+            <svg class="w-5 h-5" style="color:#6A1B9A" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--md-on-surface)">24/7 Support</p>
+            <p style="font-size:11px;color:var(--md-on-surface-low)">Always here for you</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CATEGORIES
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center mb-10">
+      <h2 class="md-headline-lg font-black mb-2" style="color:var(--md-on-surface)">Shop by <span class="gradient-text">Category</span></h2>
+      <p style="color:var(--md-on-surface-low);font-size:15px">Find exactly what you're looking for</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-5">
+      <a href="product.html?category=phones" class="category-card relative rounded-2xl overflow-hidden h-52 md:h-60 cursor-pointer block"
+         style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-700 to-indigo-800"></div>
+        <img src="https://picsum.photos/seed/cat-p/400/300" alt="Smartphones" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity" style="mix-blend-mode:overlay">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
+          <span style="font-size:40px;margin-bottom:8px">📱</span>
+          <h3 style="font-size:18px;font-weight:800;color:white">Smartphones</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px">6 Products</p>
+          <span style="margin-top:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:5px 16px;border-radius:20px;color:white">Explore →</span>
+        </div>
+      </a>
+      <a href="product.html?category=laptops" class="category-card relative rounded-2xl overflow-hidden h-52 md:h-60 cursor-pointer block"
+         style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950"></div>
+        <img src="https://picsum.photos/seed/cat-l/400/300" alt="Laptops" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity" style="mix-blend-mode:overlay">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
+          <span style="font-size:40px;margin-bottom:8px">💻</span>
+          <h3 style="font-size:18px;font-weight:800;color:white">Laptops</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px">6 Products</p>
+          <span style="margin-top:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:5px 16px;border-radius:20px;color:white">Explore →</span>
+        </div>
+      </a>
+      <a href="product.html?category=accessories" class="category-card relative rounded-2xl overflow-hidden h-52 md:h-60 cursor-pointer block"
+         style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-700 to-pink-800"></div>
+        <img src="https://picsum.photos/seed/cat-a/400/300" alt="Accessories" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity" style="mix-blend-mode:overlay">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
+          <span style="font-size:40px;margin-bottom:8px">🎧</span>
+          <h3 style="font-size:18px;font-weight:800;color:white">Accessories</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px">8 Products</p>
+          <span style="margin-top:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:5px 16px;border-radius:20px;color:white">Explore →</span>
+        </div>
+      </a>
+      <a href="product.html?flashSale=true" class="category-card relative rounded-2xl overflow-hidden h-52 md:h-60 cursor-pointer block"
+         style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0 bg-gradient-to-br from-orange-600 to-red-700"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
+          <span style="font-size:40px;margin-bottom:8px">⚡</span>
+          <h3 style="font-size:18px;font-weight:800;color:white">Flash Sale</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px">Up to 30% OFF</p>
+          <span style="margin-top:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:5px 16px;border-radius:20px;color:white">Explore →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FLASH SALE BANNER
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+    <div class="flash-gradient rounded-2xl overflow-hidden p-8 text-white" style="border-radius:var(--radius-xl);box-shadow:var(--el-3)">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span style="font-size:24px">⚡</span>
+            <h2 class="md-title-lg font-black" style="font-size:22px;font-weight:900">Flash Sale — Ending Soon!</h2>
+          </div>
+          <p style="color:rgba(255,255,255,0.8);font-size:14px;margin-bottom:16px">Massive discounts on top tech. Don't miss out — limited time only!</p>
+          <a href="product.html?flashSale=true" class="btn-filled md-ripple"
+             style="background:white;color:var(--md-tertiary);font-weight:700">Grab the Deal →</a>
+        </div>
+        <div id="flash-countdown" class="text-white font-bold flex-shrink-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       TRENDING PRODUCTS
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="md-headline-sm font-black" style="color:var(--md-on-surface)">Trending <span class="gradient-text">Now</span></h2>
+        <p style="color:var(--md-on-surface-low);font-size:14px;margin-top:4px">What everyone's buying this week</p>
+      </div>
+      <a href="product.html?sort=popular" class="btn-text md-ripple" style="font-size:13px;font-weight:700">
+        View All <svg class="w-4 h-4 inline-block ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="trending-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       TOP PHONES
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="md-headline-sm font-black" style="color:var(--md-on-surface)">📱 Top <span class="gradient-text">Phones</span></h2>
+        <p style="color:var(--md-on-surface-low);font-size:14px;margin-top:4px">Latest flagship smartphones</p>
+      </div>
+      <a href="product.html?category=phones" class="btn-text md-ripple" style="font-size:13px;font-weight:700">
+        View All <svg class="w-4 h-4 inline-block ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="phones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       PROMO BANNERS
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="relative rounded-2xl overflow-hidden h-44 cursor-pointer group md-ripple" onclick="location.href='product.html?category=phones'"
+           style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-800 to-blue-600"></div>
+        <img src="https://picsum.photos/seed/promo1/600/300" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-500">
+        <div class="absolute inset-0 p-7 flex flex-col justify-center">
+          <p style="color:rgba(255,255,255,0.7);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">New Arrival</p>
+          <h3 style="font-size:22px;font-weight:900;color:white;margin-bottom:6px">iPhone 15 Pro Series</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:14px">Titanium design · A17 Pro Chip</p>
+          <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:6px 16px;border-radius:20px;color:white;display:inline-block;width:fit-content">Explore →</span>
+        </div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden h-44 cursor-pointer group md-ripple" onclick="location.href='product.html?category=laptops'"
+           style="border-radius:var(--radius-xl);box-shadow:var(--el-2)">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#1A237E,#283593)"></div>
+        <img src="https://picsum.photos/seed/promo2/600/300" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-500">
+        <div class="absolute inset-0 p-7 flex flex-col justify-center">
+          <p style="color:rgba(255,255,255,0.7);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">Powerhouse</p>
+          <h3 style="font-size:22px;font-weight:900;color:white;margin-bottom:6px">MacBook Pro M3 Max</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:14px">40-core GPU · 22-hour battery</p>
+          <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:6px 16px;border-radius:20px;color:white;display:inline-block;width:fit-content">Explore →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       LAPTOPS
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="md-headline-sm font-black" style="color:var(--md-on-surface)">💻 Best <span class="gradient-text">Laptops</span></h2>
+        <p style="color:var(--md-on-surface-low);font-size:14px;margin-top:4px">Power and performance for every need</p>
+      </div>
+      <a href="product.html?category=laptops" class="btn-text md-ripple" style="font-size:13px;font-weight:700">
+        View All <svg class="w-4 h-4 inline-block ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="laptops-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       ACCESSORIES
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="md-headline-sm font-black" style="color:var(--md-on-surface)">🎧 Top <span class="gradient-text">Accessories</span></h2>
+        <p style="color:var(--md-on-surface-low);font-size:14px;margin-top:4px">Complete your tech setup</p>
+      </div>
+      <a href="product.html?category=accessories" class="btn-text md-ripple" style="font-size:13px;font-weight:700">
+        View All <svg class="w-4 h-4 inline-block ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="accessories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       BRANDS
+  ══════════════════════════════════ -->
+  <section style="background:var(--md-surface);border-top:1px solid var(--md-outline-variant);border-bottom:1px solid var(--md-outline-variant)">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <p style="text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--md-on-surface-low);margin-bottom:24px">Trusted Brands We Carry</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Apple</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Samsung</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Google</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Dell</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Sony</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Lenovo</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">ASUS</span>
+        <span style="font-size:20px;font-weight:900;color:var(--md-outline);cursor:pointer;transition:color 0.2s"
+              onmouseover="this.style.color='#1A1C23'" onmouseout="this.style.color='#C8CEDE'">Razer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center mb-10">
+      <h2 class="md-headline-sm font-black mb-2" style="color:var(--md-on-surface)">What Our <span class="gradient-text">Customers Say</span></h2>
+      <p style="color:var(--md-on-surface-low);font-size:15px">Trusted by 150,000+ tech enthusiasts worldwide</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="md-card-outlined p-6" style="border-radius:var(--radius-lg)">
+        <div style="color:#FFA000;font-size:16px;letter-spacing:2px;margin-bottom:12px">★★★★★</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--md-on-surface-var);margin-bottom:16px">"Ordered the MacBook Pro M3 and it arrived next day! Packaging was perfect, product genuine, and the price was way better than the official store. Absolutely love it!"</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="https://picsum.photos/seed/rev-1/48/48" class="w-10 h-10 rounded-full object-cover flex-shrink-0" alt="Sarah K.">
+          <div>
+            <p style="font-weight:700;font-size:14px;color:var(--md-on-surface)">Sarah K.</p>
+            <p style="font-size:12px;color:var(--md-on-surface-low)">Verified Buyer · MacBook Pro M3</p>
+          </div>
+        </div>
+      </div>
+      <div class="md-card-outlined p-6" style="border-radius:var(--radius-lg)">
+        <div style="color:#FFA000;font-size:16px;letter-spacing:2px;margin-bottom:12px">★★★★★</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--md-on-surface-var);margin-bottom:16px">"The Sony WH-1000XM5 headphones are incredible. TechMart had the best price online and delivery was super fast. Customer support was extremely helpful. 10/10!"</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="https://picsum.photos/seed/rev-2/48/48" class="w-10 h-10 rounded-full object-cover flex-shrink-0" alt="Marcus T.">
+          <div>
+            <p style="font-weight:700;font-size:14px;color:var(--md-on-surface)">Marcus T.</p>
+            <p style="font-size:12px;color:var(--md-on-surface-low)">Verified Buyer · Sony WH-1000XM5</p>
+          </div>
+        </div>
+      </div>
+      <div class="md-card-outlined p-6" style="border-radius:var(--radius-lg)">
+        <div style="color:#FFA000;font-size:16px;letter-spacing:2px;margin-bottom:12px">★★★★☆</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--md-on-surface-var);margin-bottom:16px">"Great experience overall! Bought the Galaxy S24 Ultra and it was exactly as described. The Flash Sale got me 20% off too. Will definitely shop here again!"</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="https://picsum.photos/seed/rev-3/48/48" class="w-10 h-10 rounded-full object-cover flex-shrink-0" alt="Priya M.">
+          <div>
+            <p style="font-weight:700;font-size:14px;color:var(--md-on-surface)">Priya M.</p>
+            <p style="font-size:12px;color:var(--md-on-surface-low)">Verified Buyer · Samsung S24 Ultra</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       NEWSLETTER
+  ══════════════════════════════════ -->
+  <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-2xl p-10 text-center text-white" style="background:linear-gradient(135deg,var(--md-primary),#1976D2,#42A5F5);border-radius:var(--radius-xl);box-shadow:var(--el-4)">
+      <h2 style="font-size:26px;font-weight:900;margin-bottom:8px">Stay in the Loop 🔔</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:15px;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto">Get the latest deals, new arrivals, and exclusive offers delivered to your inbox.</p>
+      <div style="display:flex;gap:12px;max-width:440px;margin:0 auto" class="flex-col sm:flex-row">
+        <input id="newsletter-email" type="email" placeholder="Enter your email address"
+               style="flex:1;height:48px;padding:0 18px;border-radius:var(--radius-full);border:none;outline:none;font-size:14px;font-family:inherit;background:rgba(255,255,255,0.95);color:var(--md-on-surface)">
+        <button onclick="handleNewsletter()"
+                style="height:48px;padding:0 28px;background:var(--md-tertiary);color:white;border:none;border-radius:var(--radius-full);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit;box-shadow:var(--el-2);transition:background 0.2s"
+                onmouseover="this.style.background='#BF360C'" onmouseout="this.style.background='#E65100'">
+          Subscribe →
+        </button>
+      </div>
+      <p style="color:rgba(255,255,255,0.55);font-size:12px;margin-top:12px">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" style="background:#0F1729;color:white"></footer>
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function handleNewsletter() {
+    const email = document.getElementById('newsletter-email').value;
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email', 'error'); return; }
+    showToast('Subscribed! Welcome to TechMart 🎉', 'success');
+    document.getElementById('newsletter-email').value = '';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    startCountdown(Date.now() + 8 * 3600000, 'flash-countdown');
+
+    const trending = filterProducts({ sort:'popular', trending:true }).slice(0, 4);
+    document.getElementById('trending-grid').innerHTML = trending.map((p,i) => renderProductCard(p,i)).join('');
+
+    const phones = filterProducts({ category:'phones', sort:'popular' }).slice(0, 4);
+    document.getElementById('phones-grid').innerHTML = phones.map((p,i) => renderProductCard(p,i)).join('');
+
+    const laptops = filterProducts({ category:'laptops', sort:'popular' }).slice(0, 4);
+    document.getElementById('laptops-grid').innerHTML = laptops.map((p,i) => renderProductCard(p,i)).join('');
+
+    const acc = filterProducts({ category:'accessories', sort:'popular' }).slice(0, 4);
+    document.getElementById('accessories-grid').innerHTML = acc.map((p,i) => renderProductCard(p,i)).join('');
+  });
+</script>
+</body>
+</html>

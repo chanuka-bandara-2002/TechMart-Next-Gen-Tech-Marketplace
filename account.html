@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — TechMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Roboto', 'sans-serif'] } } } }</script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .md-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-variant);
+      color: var(--md-on-surface);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .md-input:focus { border-color: var(--md-primary); background: var(--md-surface); }
+    .md-input[readonly] { background: var(--md-surface-high); color: var(--md-on-surface-low); cursor: not-allowed; }
+    .md-label { display: block; font-size: 13px; font-weight: 600; color: var(--md-on-surface-var); margin-bottom: 6px; }
+    .account-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--md-on-surface-var);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      border-left: 4px solid transparent;
+      transition: all 0.15s;
+    }
+    .account-nav-btn:hover { background: var(--md-surface-variant); color: var(--md-primary); }
+    .account-nav-btn.active { color: var(--md-primary); background: var(--md-primary-container); border-left-color: var(--md-primary); }
+    .md-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--md-outline);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: none;
+      flex-shrink: 0;
+    }
+    .md-toggle.on { background: var(--md-primary); }
+    .md-toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .md-toggle.on .md-toggle-knob { transform: translateX(20px); }
+    .status-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+  </style>
+</head>
+<body style="background:var(--md-background);color:var(--md-on-surface);font-family:'Roboto',sans-serif">
+
+<header id="main-header" class="sticky top-0 z-50">
+  <div id="navbar"></div>
+</header>
+
+<main class="page-content max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-sm mb-6" style="color:var(--md-on-surface-low)">
+    <a href="index.html" class="hover:underline" style="color:var(--md-primary)">Home</a>
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <span class="font-medium" style="color:var(--md-on-surface)">My Account</span>
+  </nav>
+
+  <div class="grid lg:grid-cols-4 gap-8">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="lg:col-span-1 space-y-4">
+
+      <!-- Profile Card -->
+      <div class="rounded-3xl p-6 text-center"
+           style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-2)">
+        <div class="relative inline-block mb-4">
+          <img id="user-avatar" src="https://picsum.photos/seed/user-alex/100/100" alt="Avatar"
+               class="w-20 h-20 rounded-full object-cover"
+               style="ring:4px solid var(--md-primary-container);outline:4px solid var(--md-primary-container)">
+          <div class="absolute bottom-0 right-0 w-5 h-5 rounded-full" style="background:#34C759;border:2px solid var(--md-surface)"></div>
+        </div>
+        <h2 id="user-name-display" class="font-black text-lg mb-0.5" style="color:var(--md-on-surface)">Alex Johnson</h2>
+        <p id="user-email-display" class="text-sm mb-3" style="color:var(--md-on-surface-low)">alex.johnson@email.com</p>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+              style="background:var(--md-warning-cont);color:var(--md-warning)">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Gold Member
+        </span>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="rounded-3xl p-5"
+           style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="text-center">
+            <p class="text-2xl font-black" style="color:var(--md-on-surface)">12</p>
+            <p class="text-xs" style="color:var(--md-on-surface-low)">Orders</p>
+          </div>
+          <div class="text-center">
+            <p id="wishlist-count-account" class="text-2xl font-black" style="color:var(--md-on-surface)">0</p>
+            <p class="text-xs" style="color:var(--md-on-surface-low)">Wishlist</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="rounded-3xl overflow-hidden"
+           style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+        <button onclick="switchSection('dashboard')" id="nav-dashboard" class="account-nav-btn active">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        </button>
+        <button onclick="switchSection('orders')" id="nav-orders" class="account-nav-btn">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          My Orders
+        </button>
+        <button onclick="switchSection('wishlist')" id="nav-wishlist" class="account-nav-btn">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Wishlist
+        </button>
+        <button onclick="switchSection('profile')" id="nav-profile" class="account-nav-btn">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Profile Settings
+        </button>
+        <button onclick="handleSignOut()"
+                class="account-nav-btn"
+                style="color:var(--md-error)">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          Sign Out
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="lg:col-span-3">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div id="section-dashboard">
+        <h1 class="text-2xl font-black mb-6" style="color:var(--md-on-surface)">
+          Welcome back, <span class="gradient-text">Alex</span>! 👋
+        </h1>
+
+        <!-- Stat Cards -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-8">
+          <div class="rounded-2xl p-5" style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--md-primary-container)">
+                <svg class="w-5 h-5" style="color:var(--md-primary)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              </div>
+              <span class="text-xs font-semibold px-2 py-1 rounded-lg" style="background:var(--md-success-cont);color:var(--md-success)">This month: 2</span>
+            </div>
+            <p class="text-3xl font-black" style="color:var(--md-on-surface)">12</p>
+            <p class="text-sm" style="color:var(--md-on-surface-low)">Total Orders</p>
+          </div>
+          <div class="rounded-2xl p-5" style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#FDECEA">
+                <svg class="w-5 h-5" style="color:#E53935" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </div>
+            </div>
+            <p id="dash-wishlist-count" class="text-3xl font-black" style="color:var(--md-on-surface)">0</p>
+            <p class="text-sm" style="color:var(--md-on-surface-low)">Wishlist Items</p>
+          </div>
+          <div class="rounded-2xl p-5" style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--md-secondary-cont)">
+                <svg class="w-5 h-5" style="color:var(--md-secondary)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <p class="text-3xl font-black" style="color:var(--md-on-surface)">$4,830</p>
+            <p class="text-sm" style="color:var(--md-on-surface-low)">Total Spent</p>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="rounded-2xl p-6 mb-6"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-bold" style="color:var(--md-on-surface)">Recent Orders</h3>
+            <button onclick="switchSection('orders')" class="text-sm font-semibold hover:underline" style="color:var(--md-primary)">View All →</button>
+          </div>
+          <div id="recent-orders" class="space-y-4"></div>
+        </div>
+
+        <!-- Recommended -->
+        <div>
+          <h3 class="font-bold mb-4" style="color:var(--md-on-surface)">Recommended For You</h3>
+          <div id="recommended-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- ===== ORDERS ===== -->
+      <div id="section-orders" class="hidden">
+        <h1 class="text-2xl font-black mb-6" style="color:var(--md-on-surface)">My Orders</h1>
+        <div id="orders-list" class="space-y-4"></div>
+      </div>
+
+      <!-- ===== WISHLIST ===== -->
+      <div id="section-wishlist" class="hidden">
+        <div class="flex items-center justify-between mb-6">
+          <h1 class="text-2xl font-black" style="color:var(--md-on-surface)">My Wishlist</h1>
+          <button onclick="clearWishlistAll()" class="text-sm font-semibold hover:underline transition-colors" style="color:var(--md-error)">Clear All</button>
+        </div>
+        <div id="wishlist-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="wishlist-empty" class="hidden flex flex-col items-center justify-center py-16 text-center">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background:var(--md-surface-variant)">
+            <svg class="w-8 h-8" style="color:var(--md-on-surface-low)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color:var(--md-on-surface)">Your wishlist is empty</h3>
+          <p class="mb-6" style="color:var(--md-on-surface-low)">Save items you love to your wishlist</p>
+          <a href="product.html" class="btn-filled px-6 py-3 rounded-xl font-bold">Browse Products</a>
+        </div>
+      </div>
+
+      <!-- ===== PROFILE ===== -->
+      <div id="section-profile" class="hidden">
+        <h1 class="text-2xl font-black mb-6" style="color:var(--md-on-surface)">Profile Settings</h1>
+
+        <!-- Personal Info -->
+        <div class="rounded-2xl p-6 mb-5"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+          <h3 class="font-bold mb-5" style="color:var(--md-on-surface)">Personal Information</h3>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="md-label">First Name</label>
+              <input type="text" id="prof-fname" value="Alex" class="md-input">
+            </div>
+            <div>
+              <label class="md-label">Last Name</label>
+              <input type="text" id="prof-lname" value="Johnson" class="md-input">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="md-label">Email Address</label>
+              <input type="email" id="prof-email" value="alex.johnson@email.com" class="md-input">
+            </div>
+            <div>
+              <label class="md-label">Phone Number</label>
+              <input type="tel" id="prof-phone" value="+1 (555) 123-4567" class="md-input">
+            </div>
+            <div>
+              <label class="md-label">Member Since</label>
+              <input type="text" value="January 2024" readonly class="md-input">
+            </div>
+          </div>
+          <button onclick="saveProfile()" class="btn-filled px-6 py-3 rounded-xl font-bold">Save Changes</button>
+        </div>
+
+        <!-- Change Password -->
+        <div class="rounded-2xl p-6 mb-5"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+          <h3 class="font-bold mb-5" style="color:var(--md-on-surface)">Change Password</h3>
+          <div class="space-y-4 max-w-md">
+            <div>
+              <label class="md-label">Current Password</label>
+              <input type="password" placeholder="••••••••" class="md-input">
+            </div>
+            <div>
+              <label class="md-label">New Password</label>
+              <input type="password" placeholder="••••••••" class="md-input">
+            </div>
+            <div>
+              <label class="md-label">Confirm New Password</label>
+              <input type="password" placeholder="••••••••" class="md-input">
+            </div>
+            <button onclick="showToast('Password updated successfully!','success')"
+                    class="btn-outlined px-6 py-3 rounded-xl font-bold">
+              Update Password
+            </button>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="rounded-2xl p-6"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+          <h3 class="font-bold mb-5" style="color:var(--md-on-surface)">Preferences</h3>
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-sm" style="color:var(--md-on-surface)">Email Notifications</p>
+                <p class="text-xs" style="color:var(--md-on-surface-low)">Receive order updates and deals</p>
+              </div>
+              <button class="md-toggle on" onclick="this.classList.toggle('on')">
+                <div class="md-toggle-knob"></div>
+              </button>
+            </div>
+            <div class="flex items-center justify-between" style="border-top:1px solid var(--md-outline-variant);padding-top:20px">
+              <div>
+                <p class="font-semibold text-sm" style="color:var(--md-on-surface)">Dark Mode</p>
+                <p class="text-xs" style="color:var(--md-on-surface-low)">Toggle dark/light appearance</p>
+              </div>
+              <button class="md-toggle on" onclick="toggleDarkMode();this.classList.toggle('on')">
+                <div class="md-toggle-knob"></div>
+              </button>
+            </div>
+            <div class="flex items-center justify-between" style="border-top:1px solid var(--md-outline-variant);padding-top:20px">
+              <div>
+                <p class="font-semibold text-sm" style="color:var(--md-on-surface)">Flash Sale Alerts</p>
+                <p class="text-xs" style="color:var(--md-on-surface-low)">Get notified about limited-time deals</p>
+              </div>
+              <button class="md-toggle" onclick="this.classList.toggle('on')">
+                <div class="md-toggle-knob"></div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer id="footer" style="background:#0F1729;color:white;margin-top:64px"></footer>
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function switchSection(section) {
+    ['dashboard','orders','wishlist','profile'].forEach(s => {
+      document.getElementById(`section-${s}`).classList.toggle('hidden', s !== section);
+      const btn = document.getElementById(`nav-${s}`);
+      if (btn) btn.classList.toggle('active', s === section);
+    });
+    if (section === 'wishlist') renderWishlistSection();
+    if (section === 'orders') renderOrdersSection();
+  }
+
+  const STATUS_STYLES = {
+    Delivered: 'background:var(--md-success-cont);color:var(--md-success)',
+    Processing: 'background:var(--md-primary-container);color:var(--md-primary)',
+    Shipped: 'background:var(--md-tertiary-cont);color:var(--md-tertiary)',
+    Cancelled: 'background:var(--md-error-cont);color:var(--md-error)'
+  };
+
+  function renderOrdersSection() {
+    const orders = getOrders();
+    const el = document.getElementById('orders-list');
+    if (orders.length === 0) {
+      el.innerHTML = `
+        <div class="text-center py-16">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:var(--md-surface-variant)">
+            <svg class="w-8 h-8" style="color:var(--md-on-surface-low)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color:var(--md-on-surface)">No orders yet</h3>
+          <p class="mb-6" style="color:var(--md-on-surface-low)">Start shopping to see your orders here!</p>
+          <a href="product.html" class="btn-filled px-6 py-3 rounded-xl font-bold">Shop Now</a>
+        </div>`;
+      return;
+    }
+
+    el.innerHTML = orders.map(order => `
+      <div class="rounded-2xl p-5" style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <p class="font-black" style="color:var(--md-on-surface)">${order.id}</p>
+            <p class="text-sm mt-0.5" style="color:var(--md-on-surface-low)">${order.date}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="status-chip" style="${STATUS_STYLES[order.status] || STATUS_STYLES.Processing}">${order.status}</span>
+            <span class="font-black text-lg" style="color:var(--md-on-surface)">${formatPrice(order.total)}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          ${order.items.slice(0, 3).map(item => `
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover"
+                 style="background:var(--md-surface-variant)"
+                 onerror="this.src='https://placehold.co/100x100/EEF1F8/6B6F82?text=Item'">`).join('')}
+          ${order.items.length > 3 ? `<span class="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold" style="background:var(--md-surface-variant);color:var(--md-on-surface-var)">+${order.items.length - 3}</span>` : ''}
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold line-clamp-1" style="color:var(--md-on-surface)">${order.items.map(i => i.name).join(', ')}</p>
+            <p class="text-xs" style="color:var(--md-on-surface-low)">${order.items.reduce((s, i) => s + i.qty, 0)} items</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3" style="border-top:1px solid var(--md-outline-variant)">
+          <p class="text-xs flex items-center gap-1.5" style="color:var(--md-on-surface-low)">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Tracking: <span class="font-mono font-semibold" style="color:var(--md-on-surface-var)">${order.tracking}</span>
+          </p>
+          <div class="flex gap-3">
+            <button onclick="showToast('Order details coming soon!','info')" class="text-xs font-semibold hover:underline" style="color:var(--md-primary)">View Details</button>
+            ${order.status === 'Delivered' ? `<button onclick="showToast('Reorder added to cart!','success')" class="text-xs font-semibold hover:underline" style="color:var(--md-tertiary)">Reorder</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderWishlistSection() {
+    const list = getWishlist();
+    const gridEl = document.getElementById('wishlist-grid');
+    const emptyEl = document.getElementById('wishlist-empty');
+    document.getElementById('dash-wishlist-count').textContent = list.length;
+    document.getElementById('wishlist-count-account').textContent = list.length;
+
+    if (list.length === 0) {
+      gridEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    gridEl.classList.remove('hidden');
+    emptyEl.classList.add('hidden');
+
+    gridEl.innerHTML = list.map(item => `
+      <div class="rounded-2xl overflow-hidden group" style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-1)">
+        <div class="aspect-square overflow-hidden cursor-pointer" style="background:var(--md-surface-variant)"
+             onclick="window.location.href='product-details.html?id=${item.id}'">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+               onerror="this.src='https://placehold.co/300x300/EEF1F8/6B6F82?text=${encodeURIComponent(item.brand)}'">
+        </div>
+        <div class="p-4">
+          <p class="text-xs font-bold uppercase tracking-wide mb-1" style="color:var(--md-primary)">${item.brand}</p>
+          <h3 class="font-bold text-sm line-clamp-2 mb-2 cursor-pointer hover:underline" style="color:var(--md-on-surface)"
+              onclick="window.location.href='product-details.html?id=${item.id}'">${item.name}</h3>
+          <p class="text-lg font-black mb-3" style="color:var(--md-on-surface)">${formatPrice(item.price)}</p>
+          <div class="flex gap-2">
+            <button onclick="addToCart({id:${item.id},name:'${item.name.replace(/'/g,"\\'")}',brand:'${item.brand}',price:${item.price},image:'${item.image}',category:'${item.category||''}'},1);showToast('Added to cart!','success')"
+                    class="btn-filled flex-1 py-2 rounded-xl text-xs font-bold">
+              Add to Cart
+            </button>
+            <button onclick="toggleWishlist(${item.id},null);renderWishlistSection()"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors"
+                    style="background:var(--md-error-cont);color:var(--md-error)" aria-label="Remove">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function clearWishlistAll() {
+    if (!confirm('Clear all wishlist items?')) return;
+    saveWishlist([]);
+    renderWishlistSection();
+    updateWishlistBadge();
+    showToast('Wishlist cleared', 'info');
+  }
+
+  function saveProfile() {
+    showToast('Profile updated successfully!', 'success');
+    const fname = document.getElementById('prof-fname').value;
+    const lname = document.getElementById('prof-lname').value;
+    document.getElementById('user-name-display').textContent = `${fname} ${lname}`;
+  }
+
+  function handleSignOut() {
+    signOut();
+    showToast('Signed out successfully', 'info');
+    setTimeout(() => window.location.href = 'index.html', 1200);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (['orders', 'wishlist', 'profile'].includes(hash)) switchSection(hash);
+
+    // Recent orders (2 latest)
+    const orders = getOrders();
+    const recentEl = document.getElementById('recent-orders');
+    if (recentEl) {
+      if (orders.length === 0) {
+        recentEl.innerHTML = `<p class="text-sm text-center py-4" style="color:var(--md-on-surface-low)">No recent orders.</p>`;
+      } else {
+        recentEl.innerHTML = orders.slice(0, 2).map(o => `
+          <div class="flex items-center gap-4 p-3 rounded-2xl" style="background:var(--md-surface-variant)">
+            <div class="flex gap-1.5">
+              ${o.items.slice(0, 2).map(i => `
+                <img src="${i.image}" alt="" class="w-10 h-10 rounded-xl object-cover" style="background:var(--md-surface)"
+                     onerror="this.src='https://placehold.co/80x80/EEF1F8/6B6F82?text=P'">`).join('')}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm" style="color:var(--md-on-surface)">${o.id}</p>
+              <p class="text-xs" style="color:var(--md-on-surface-low)">${o.date}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-sm" style="color:var(--md-on-surface)">${formatPrice(o.total)}</p>
+              <span class="status-chip" style="${STATUS_STYLES[o.status] || STATUS_STYLES.Processing}">${o.status}</span>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    // Recommended products
+    const recommended = filterProducts({ sort: 'rating' }).slice(0, 3);
+    const recEl = document.getElementById('recommended-grid');
+    if (recEl) recEl.innerHTML = recommended.map(p => `
+      <div class="rounded-2xl overflow-hidden cursor-pointer transition-shadow hover:shadow-md"
+           style="background:var(--md-surface);border:1px solid var(--md-outline-variant)"
+           onclick="window.location.href='product-details.html?id=${p.id}'">
+        <img src="${p.image}" alt="${p.name}" class="w-full aspect-square object-cover"
+             onerror="this.src='https://placehold.co/300x300/EEF1F8/6B6F82?text=${encodeURIComponent(p.brand)}'">
+        <div class="p-3">
+          <p class="text-xs font-semibold mb-0.5" style="color:var(--md-primary)">${p.brand}</p>
+          <p class="text-sm font-bold line-clamp-2 leading-snug" style="color:var(--md-on-surface)">${p.name}</p>
+          <p class="text-base font-black mt-1" style="color:var(--md-on-surface)">${formatPrice(p.price)}</p>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('dash-wishlist-count').textContent = getWishlist().length;
+    document.getElementById('wishlist-count-account').textContent = getWishlist().length;
+  });
+</script>
+</body>
+</html>

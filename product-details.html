@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — TechMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Roboto', 'sans-serif'] } } } }</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:var(--md-background);color:var(--md-on-surface);font-family:'Roboto',sans-serif">
+
+<header id="main-header" class="sticky top-0 z-50">
+  <div id="navbar"></div>
+</header>
+
+<main class="page-content max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-sm mb-6 flex-wrap" style="color:var(--md-on-surface-low)">
+    <a href="index.html" class="hover:underline" style="color:var(--md-primary)">Home</a>
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <a href="product.html" id="breadcrumb-cat" class="hover:underline" style="color:var(--md-primary)">Products</a>
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <span id="breadcrumb-name" class="font-medium truncate max-w-xs" style="color:var(--md-on-surface)">Loading...</span>
+  </nav>
+
+  <div id="product-detail" class="hidden">
+
+    <!-- ===== MAIN PRODUCT SECTION ===== -->
+    <div class="grid lg:grid-cols-2 gap-10 mb-14">
+
+      <!-- Left: Image Gallery -->
+      <div class="space-y-4">
+        <div class="relative rounded-3xl overflow-hidden aspect-square"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-2)">
+          <img id="main-image" src="" alt="" class="w-full h-full object-cover">
+          <button id="wishlist-detail-btn" onclick="toggleDetailWishlist()"
+                  class="absolute top-4 right-4 w-11 h-11 rounded-xl flex items-center justify-center transition-transform hover:scale-110 md-ripple"
+                  style="background:var(--md-surface);box-shadow:var(--el-3)">
+            <svg id="wishlist-heart" class="w-5 h-5" style="color:var(--md-on-surface-low)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </button>
+          <div id="main-badge" class="absolute top-4 left-4 hidden">
+            <span class="px-3 py-1.5 text-sm font-bold rounded-xl text-white bg-blue-500"></span>
+          </div>
+        </div>
+        <div id="thumbnail-row" class="flex gap-3 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="flex flex-col">
+        <div class="rounded-3xl p-6 lg:p-8 flex-1"
+             style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-2)">
+
+          <p id="product-brand" class="text-sm font-bold uppercase tracking-widest mb-2" style="color:var(--md-primary)"></p>
+          <h1 id="product-name" class="text-2xl lg:text-3xl font-black leading-tight mb-4" style="color:var(--md-on-surface)"></h1>
+
+          <!-- Rating row -->
+          <div class="flex items-center gap-3 mb-5 pb-5" style="border-bottom:1px solid var(--md-outline-variant)">
+            <div id="star-row" class="flex items-center gap-0.5"></div>
+            <span id="rating-val" class="font-bold text-sm" style="color:var(--md-on-surface)"></span>
+            <span id="review-count" class="text-sm" style="color:var(--md-on-surface-low)"></span>
+            <span class="w-1 h-1 rounded-full" style="background:var(--md-outline)"></span>
+            <span id="stock-badge" class="text-sm font-semibold" style="color:var(--md-success)"></span>
+          </div>
+
+          <!-- Price -->
+          <div class="flex items-baseline gap-3 mb-6">
+            <span id="product-price" class="text-4xl font-black" style="color:var(--md-on-surface)"></span>
+            <span id="product-original" class="text-xl line-through hidden" style="color:var(--md-on-surface-low)"></span>
+            <span id="product-discount" class="text-sm font-bold px-2.5 py-1 rounded-lg hidden"
+                  style="background:var(--md-success-cont);color:var(--md-success)"></span>
+          </div>
+
+          <!-- Variants: Color -->
+          <div id="color-section" class="mb-5 hidden">
+            <div class="flex items-center gap-2 mb-3">
+              <p class="text-sm font-semibold" style="color:var(--md-on-surface-var)">Color:</p>
+              <p id="selected-color" class="text-sm font-medium" style="color:var(--md-on-surface)"></p>
+            </div>
+            <div id="color-options" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Variants: Storage -->
+          <div id="storage-section" class="mb-5 hidden">
+            <div class="flex items-center gap-2 mb-3">
+              <p class="text-sm font-semibold" style="color:var(--md-on-surface-var)">Storage:</p>
+              <p id="selected-storage" class="text-sm font-medium" style="color:var(--md-on-surface)"></p>
+            </div>
+            <div id="storage-options" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="flex items-center gap-4 mb-6">
+            <p class="text-sm font-semibold" style="color:var(--md-on-surface-var)">Qty:</p>
+            <div class="flex items-center rounded-xl overflow-hidden" style="border:1px solid var(--md-outline)">
+              <button onclick="changeDetailQty(-1)" class="w-10 h-10 flex items-center justify-center font-bold text-lg transition-colors md-ripple"
+                      style="color:var(--md-on-surface-var)">−</button>
+              <span id="qty-display" class="w-12 text-center font-bold" style="color:var(--md-on-surface)">1</span>
+              <button onclick="changeDetailQty(1)" class="w-10 h-10 flex items-center justify-center font-bold text-lg transition-colors md-ripple"
+                      style="color:var(--md-on-surface-var)">+</button>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-6">
+            <button id="add-to-cart-btn" onclick="handleDetailAddToCart()"
+                    class="btn-filled flex-1 py-3.5 rounded-2xl flex items-center justify-center gap-2 font-bold">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-4H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              Add to Cart
+            </button>
+            <button onclick="handleBuyNow()"
+                    class="btn-accent flex-1 py-3.5 rounded-2xl flex items-center justify-center gap-2 font-bold">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Buy Now
+            </button>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="grid grid-cols-3 gap-3 py-4" style="border-top:1px solid var(--md-outline-variant)">
+            <div class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--md-success-cont)">
+                <svg class="w-5 h-5" style="color:var(--md-success)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <p class="text-xs font-semibold" style="color:var(--md-on-surface-var)">Authentic</p>
+            </div>
+            <div class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--md-primary-container)">
+                <svg class="w-5 h-5" style="color:var(--md-primary)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <p class="text-xs font-semibold" style="color:var(--md-on-surface-var)">Free Shipping</p>
+            </div>
+            <div class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--md-tertiary-cont)">
+                <svg class="w-5 h-5" style="color:var(--md-tertiary)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <p class="text-xs font-semibold" style="color:var(--md-on-surface-var)">7-Day Returns</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TABS: Description / Specs / Reviews ===== -->
+    <div class="rounded-3xl mb-14 overflow-hidden"
+         style="background:var(--md-surface);border:1px solid var(--md-outline-variant);box-shadow:var(--el-2)">
+
+      <!-- Tab Bar -->
+      <div class="flex overflow-x-auto" style="border-bottom:1px solid var(--md-outline-variant)">
+        <button onclick="switchTab('description')" id="tab-description"
+                class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors relative"
+                style="color:var(--md-primary);border-bottom:2px solid var(--md-primary)">
+          Description
+        </button>
+        <button onclick="switchTab('specs')" id="tab-specs"
+                class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors relative"
+                style="color:var(--md-on-surface-low);border-bottom:2px solid transparent">
+          Specifications
+        </button>
+        <button onclick="switchTab('reviews')" id="tab-reviews"
+                class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors relative"
+                style="color:var(--md-on-surface-low);border-bottom:2px solid transparent">
+          Reviews
+        </button>
+      </div>
+
+      <div id="content-description" class="p-6 lg:p-8">
+        <p id="product-desc-text" class="leading-relaxed text-base" style="color:var(--md-on-surface-var)"></p>
+      </div>
+
+      <div id="content-specs" class="p-6 lg:p-8 hidden">
+        <div id="specs-table" class="grid sm:grid-cols-2 gap-x-10 gap-y-0"></div>
+      </div>
+
+      <div id="content-reviews" class="p-6 lg:p-8 hidden">
+        <div class="flex flex-col md:flex-row gap-8 mb-8">
+          <div class="text-center rounded-2xl p-6 min-w-[140px]" style="background:var(--md-surface-variant)">
+            <p id="review-avg" class="text-5xl font-black mb-1" style="color:var(--md-on-surface)"></p>
+            <div id="review-stars" class="flex justify-center mb-1"></div>
+            <p id="review-total" class="text-sm" style="color:var(--md-on-surface-low)"></p>
+          </div>
+          <div class="flex-1 space-y-2" id="rating-bars"></div>
+        </div>
+        <div id="reviews-list" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- ===== RELATED PRODUCTS ===== -->
+    <section>
+      <h2 class="text-2xl font-black mb-6" style="color:var(--md-on-surface)">You May Also <span class="gradient-text">Like</span></h2>
+      <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+  </div>
+
+  <!-- Loading state -->
+  <div id="product-loading" class="grid lg:grid-cols-2 gap-10">
+    <div class="skeleton rounded-3xl aspect-square"></div>
+    <div class="rounded-3xl p-8 space-y-4" style="background:var(--md-surface)">
+      <div class="skeleton h-4 w-1/4 rounded-full"></div>
+      <div class="skeleton h-8 w-3/4 rounded-full"></div>
+      <div class="skeleton h-4 w-1/2 rounded-full"></div>
+      <div class="skeleton h-10 w-1/3 rounded-xl mt-4"></div>
+      <div class="skeleton h-12 w-full rounded-2xl mt-4"></div>
+      <div class="skeleton h-12 w-full rounded-2xl"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer id="footer" style="background:#0F1729;color:white;margin-top:64px"></footer>
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let currentProduct = null;
+  let selectedColor = null;
+  let selectedStorage = null;
+  let detailQty = 1;
+
+  function loadProduct() {
+    const id = new URLSearchParams(window.location.search).get('id');
+    const product = id ? getProductById(id) : null;
+
+    setTimeout(() => {
+      document.getElementById('product-loading').classList.add('hidden');
+
+      if (!product) {
+        document.getElementById('product-detail').innerHTML = `
+          <div class="flex flex-col items-center justify-center py-24 text-center">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center mb-5" style="background:var(--md-surface-variant)">
+              <svg class="w-10 h-10" style="color:var(--md-on-surface-low)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-2" style="color:var(--md-on-surface)">Product Not Found</h2>
+            <p class="mb-6" style="color:var(--md-on-surface-low)">The product you're looking for doesn't exist.</p>
+            <a href="product.html" class="btn-filled px-6 py-3 rounded-xl font-semibold">Browse Products</a>
+          </div>`;
+        document.getElementById('product-detail').classList.remove('hidden');
+        return;
+      }
+
+      currentProduct = product;
+      selectedColor = product.colors?.[0] || null;
+      selectedStorage = product.storage?.[0] || null;
+
+      document.title = `${product.name} — TechMart`;
+
+      const catLink = document.getElementById('breadcrumb-cat');
+      catLink.href = `product.html?category=${product.category}`;
+      catLink.textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+      document.getElementById('breadcrumb-name').textContent = product.name;
+
+      document.getElementById('main-image').src = product.images?.[0] || product.image;
+      document.getElementById('main-image').alt = product.name;
+
+      if (product.badge) {
+        const badgeEl = document.getElementById('main-badge');
+        badgeEl.classList.remove('hidden');
+        badgeEl.querySelector('span').textContent = product.badge;
+        badgeEl.querySelector('span').className = `px-3 py-1.5 text-sm font-bold rounded-xl text-white ${getBadgeClass(product.badge)}`;
+      }
+
+      const thumbs = product.images || [product.image];
+      document.getElementById('thumbnail-row').innerHTML = thumbs.map((img, i) => `
+        <button class="gallery-thumb w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden transition-all"
+                style="border:2px solid ${i === 0 ? 'var(--md-primary)' : 'var(--md-outline)'}"
+                onclick="switchImage(this, '${img}')">
+          <img src="${img}" alt="View ${i+1}" class="w-full h-full object-cover"
+               onerror="this.src='https://placehold.co/100x100/EEF1F8/6B6F82?text=View'">
+        </button>`).join('');
+
+      document.getElementById('product-brand').textContent = product.brand;
+      document.getElementById('product-name').textContent = product.name;
+      document.getElementById('star-row').innerHTML = getStarHTML(product.rating);
+      document.getElementById('rating-val').textContent = product.rating;
+      document.getElementById('review-count').textContent = `(${product.reviews.toLocaleString()} reviews)`;
+      document.getElementById('stock-badge').textContent = product.inStock ? '✓ In Stock' : '✗ Out of Stock';
+      if (!product.inStock) document.getElementById('stock-badge').style.color = 'var(--md-error)';
+      document.getElementById('product-price').textContent = formatPrice(product.price);
+
+      if (product.originalPrice > product.price) {
+        const origEl = document.getElementById('product-original');
+        const discEl = document.getElementById('product-discount');
+        origEl.textContent = formatPrice(product.originalPrice);
+        origEl.classList.remove('hidden');
+        discEl.textContent = `${getDiscount(product.price, product.originalPrice)}% OFF`;
+        discEl.classList.remove('hidden');
+      }
+
+      const isWished = getWishlist().some(w => w.id === product.id);
+      if (isWished) {
+        document.getElementById('wishlist-heart').setAttribute('fill', 'currentColor');
+        document.getElementById('wishlist-heart').style.color = '#E53935';
+      }
+
+      if (product.colors && product.colors.length > 0) {
+        document.getElementById('color-section').classList.remove('hidden');
+        document.getElementById('selected-color').textContent = selectedColor;
+        document.getElementById('color-options').innerHTML = product.colors.map((c, i) =>
+          `<button class="color-opt px-3.5 py-2 text-sm rounded-xl font-medium transition-all md-chip ${i === 0 ? 'active' : ''}"
+                  onclick="selectColor(this, '${c}')">${c}</button>`).join('');
+      }
+
+      if (product.storage && product.storage.length > 0) {
+        document.getElementById('storage-section').classList.remove('hidden');
+        document.getElementById('selected-storage').textContent = selectedStorage;
+        document.getElementById('storage-options').innerHTML = product.storage.map((s, i) =>
+          `<button class="storage-opt px-4 py-2 text-sm rounded-xl font-medium transition-all md-chip ${i === 0 ? 'active' : ''}"
+                  onclick="selectStorage(this, '${s}')">${s}</button>`).join('');
+      }
+
+      updateCartBtn();
+
+      document.getElementById('product-desc-text').textContent = product.description;
+
+      const specsHTML = Object.entries(product.specs).map(([key, val]) => `
+        <div class="flex items-start gap-4 py-3" style="border-bottom:1px solid var(--md-outline-variant)">
+          <span class="text-sm font-semibold w-36 flex-shrink-0" style="color:var(--md-on-surface-low)">${key}</span>
+          <span class="text-sm" style="color:var(--md-on-surface)">${val}</span>
+        </div>`).join('');
+      document.getElementById('specs-table').innerHTML = specsHTML;
+
+      document.getElementById('review-avg').textContent = product.rating;
+      document.getElementById('review-stars').innerHTML = getStarHTML(product.rating);
+      document.getElementById('review-total').textContent = `${product.reviews.toLocaleString()} reviews`;
+
+      const dists = [68, 18, 8, 4, 2];
+      document.getElementById('rating-bars').innerHTML = [5,4,3,2,1].map((star, i) => `
+        <div class="flex items-center gap-3">
+          <span class="text-xs w-4 text-right" style="color:var(--md-on-surface-low)">${star}</span>
+          <svg class="w-3 h-3 flex-shrink-0" style="color:#F9A825;fill:#F9A825" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <div class="flex-1 rounded-full h-2" style="background:var(--md-outline-variant)">
+            <div class="h-2 rounded-full transition-all" style="width:${dists[i]}%;background:#F9A825"></div>
+          </div>
+          <span class="text-xs w-8 text-right" style="color:var(--md-on-surface-low)">${dists[i]}%</span>
+        </div>`).join('');
+
+      const reviewNames = ['Sarah K.', 'Marcus T.', 'Priya M.'];
+      const reviewTexts = [
+        `Absolutely love my ${product.name}! The performance is outstanding and it exceeded my expectations in every way. Delivery was fast and the product came perfectly packaged. Would buy again!`,
+        `Best purchase I've made this year. The ${product.brand} quality shows in every detail. Setup was easy and performance is phenomenal. Highly recommend to anyone looking for premium tech.`,
+        `Great product for the price! I researched for months before deciding on this model and TechMart had the best deal. Very happy with my purchase. ${product.name} is a winner!`
+      ];
+      document.getElementById('reviews-list').innerHTML = reviewNames.map((name, i) => `
+        <div class="rounded-2xl p-5" style="background:var(--md-surface-variant)">
+          <div class="flex items-start gap-4">
+            <img src="https://picsum.photos/seed/rev-${i+1}/50/50" class="w-10 h-10 rounded-full object-cover flex-shrink-0" alt="${name}">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <p class="font-bold text-sm" style="color:var(--md-on-surface)">${name}</p>
+                <span class="text-xs px-2 py-0.5 rounded-md font-semibold" style="background:var(--md-success-cont);color:var(--md-success)">Verified</span>
+              </div>
+              <div class="flex items-center gap-2 mb-2">
+                <div class="flex">${getStarHTML(5 - (i === 2 ? 0.5 : 0))}</div>
+                <span class="text-xs" style="color:var(--md-on-surface-low)">2 weeks ago</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color:var(--md-on-surface-var)">${reviewTexts[i]}</p>
+            </div>
+          </div>
+        </div>`).join('');
+
+      const related = filterProducts({ category: product.category }).filter(p => p.id !== product.id).slice(0, 4);
+      document.getElementById('related-grid').innerHTML = related.map((p, i) => renderProductCard(p, i)).join('');
+
+      document.getElementById('product-detail').classList.remove('hidden');
+    }, 600);
+  }
+
+  function switchImage(btn, src) {
+    document.getElementById('main-image').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(el => el.style.borderColor = 'var(--md-outline)');
+    btn.style.borderColor = 'var(--md-primary)';
+  }
+
+  function selectColor(btn, color) {
+    selectedColor = color;
+    document.getElementById('selected-color').textContent = color;
+    document.querySelectorAll('.color-opt').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function selectStorage(btn, storage) {
+    selectedStorage = storage;
+    document.getElementById('selected-storage').textContent = storage;
+    document.querySelectorAll('.storage-opt').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function changeDetailQty(delta) {
+    detailQty = Math.max(1, Math.min(10, detailQty + delta));
+    document.getElementById('qty-display').textContent = detailQty;
+  }
+
+  function updateCartBtn() {
+    const btn = document.getElementById('add-to-cart-btn');
+    const inCart = getCart().some(c => c.id === currentProduct?.id);
+    if (inCart) {
+      btn.className = 'flex-1 py-3.5 rounded-2xl flex items-center justify-center gap-2 font-bold transition-all';
+      btn.style.background = 'var(--md-success-cont)';
+      btn.style.color = 'var(--md-success)';
+      btn.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> In Cart — View Cart`;
+      btn.onclick = () => window.location.href = 'cart.html';
+    }
+  }
+
+  function handleDetailAddToCart() {
+    if (!currentProduct) return;
+    addToCart(currentProduct, detailQty, selectedColor, selectedStorage);
+    showToast(`${currentProduct.name} added to cart!`, 'success');
+    updateCartBtn();
+  }
+
+  function handleBuyNow() {
+    if (!currentProduct) return;
+    addToCart(currentProduct, detailQty, selectedColor, selectedStorage);
+    window.location.href = 'checkout.html';
+  }
+
+  function toggleDetailWishlist() {
+    if (!currentProduct) return;
+    const list = getWishlist();
+    const heart = document.getElementById('wishlist-heart');
+    const isWished = list.some(w => w.id === currentProduct.id);
+    toggleWishlist(currentProduct.id, null);
+    if (isWished) {
+      heart.setAttribute('fill', 'none');
+      heart.style.color = 'var(--md-on-surface-low)';
+    } else {
+      heart.setAttribute('fill', 'currentColor');
+      heart.style.color = '#E53935';
+    }
+  }
+
+  function switchTab(tab) {
+    ['description', 'specs', 'reviews'].forEach(t => {
+      const btn = document.getElementById(`tab-${t}`);
+      btn.style.color = t === tab ? 'var(--md-primary)' : 'var(--md-on-surface-low)';
+      btn.style.borderBottom = t === tab ? '2px solid var(--md-primary)' : '2px solid transparent';
+      document.getElementById(`content-${t}`).classList.toggle('hidden', t !== tab);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', loadProduct);
+</script>
+</body>
+</html>
